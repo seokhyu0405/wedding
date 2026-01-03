@@ -133,30 +133,26 @@
       <br>
       <p class="calendar-text fade-in-on-scroll">양재 At포레</p>
       <br>
-      <!-- <script type="text/javascript" src="https://oapi.map.naver.com/openapi/v3/maps.js?ncpKeyId=lcqu5vpbbs"></script> -->
+      <!-- 카카오맵 SDK -->
+      <script type="text/javascript" src="//dapi.kakao.com/v2/maps/sdk.js?appkey=4cfbf5c0b106a3625bc18ed9c71d1f3a"></script>
 
       <div class="map-container-inner fade-in-on-scroll">
-        <!-- 지도 API 키가 없으므로 정적 이미지나 링크로 대체하는 것이 안전합니다 -->
-        <div class="map-module" id="map" style="background-color: #eee; display: flex; align-items: center; justify-content: center; color: #888;">
-          <div style="text-align: center;">
-            <p style="margin-bottom: 10px;">약도</p>
-            <p style="font-size: 0.8em;">(지도 API 키 설정 필요)</p>
-          </div>
-        </div>
-        <!--
+        <div class="map-module" id="map"></div>
         <script>
-          // 양재 At포레 (AT센터) 좌표: 37.4673, 127.0395
-          var map = new naver.maps.Map('map', {
-            center: new naver.maps.LatLng(37.4673, 127.0395),
-            zoom: 16
+          // 양재 At포레 좌표: 37.4673, 127.0395
+          var mapContainer = document.getElementById('map');
+          var mapOption = {
+            center: new kakao.maps.LatLng(37.4673, 127.0395),
+            level: 3
+          };
+          var map = new kakao.maps.Map(mapContainer, mapOption);
+          
+          var markerPosition = new kakao.maps.LatLng(37.4673, 127.0395);
+          var marker = new kakao.maps.Marker({
+            position: markerPosition
           });
-
-          var marker = new naver.maps.Marker({
-            position: new naver.maps.LatLng(37.4673, 127.0395),
-            map: map
-          });
+          marker.setMap(map);
         </script>
-        -->
         <!-- 지도 앱 링크 -->
         <div class="link-container">
           <a class="map-link" href="https://map.naver.com/p/search/%EC%96%91%EC%9E%AC%20at%ED%8F%AC%EB%A0%88" target="_blank">
@@ -447,7 +443,7 @@
 
     <footer class="footer">
       <div class="footer-share">
-        <button id="kakao-share-btn" class="share-button" style="display:none;">
+        <button id="kakao-share-btn" class="share-button">
           <img style="margin-right: 0.5rem" src="https://developers.kakao.com/assets/img/about/logos/kakaotalksharing/kakaotalk_sharing_btn_medium.png" alt="카카오톡 공유하기 버튼">
           <span>카카오톡 공유하기</span>
         </button>
@@ -467,8 +463,8 @@
   <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js" integrity="sha384-DfXdz2htPH0lsSSs5nCTpuj/zy4C+OGpamoFVy38MVBnE+IbbVYUew+OrCXaRkfj" crossorigin="anonymous"></script>
   <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js" integrity="sha384-9/reFTGAW83EW2RDu2S0VKaIzap3H66lZH81PoYlFhbGU+6BZp6G7niu735Sk7lN" crossorigin="anonymous"></script>
 
-  <!-- kakao sdk (나중에 앱 키 추가 후 활성화) -->
-  <!-- <script src="https://t1.kakaocdn.net/kakao_js_sdk/2.7.5/kakao.min.js" integrity="sha384-dok87au0gKqJdxs7msEdBPNnKSRT+/mhTVzq+qOhcL464zXwvcrpjeWvyj1kCdq6" crossorigin="anonymous"></script> -->
+  <!-- kakao sdk -->
+  <script src="https://t1.kakaocdn.net/kakao_js_sdk/2.7.5/kakao.min.js" integrity="sha384-dok87au0gKqJdxs7msEdBPNnKSRT+/mhTVzq+qOhcL464zXwvcrpjeWvyj1kCdq6" crossorigin="anonymous"></script>
 
   <script src="js/music.js"></script>
   <script src="js/calendar.js"></script>

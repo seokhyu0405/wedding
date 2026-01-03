@@ -1,9 +1,8 @@
-// 카카오 SDK 초기화 (나중에 앱 키 추가 후 활성화)
-// Kakao.init('YOUR_APP_KEY');
-// console.log('kakao sdk ready:', Kakao.isInitialized());
+// 카카오 SDK 초기화
+Kakao.init('4cfbf5c0b106a3625bc18ed9c71d1f3a');
+console.log('kakao sdk ready:', Kakao.isInitialized());
 
-// 카카오톡 공유 버튼 (나중에 앱 키 추가 후 활성화)
-/*
+// 카카오톡 공유 버튼
 Kakao.Share.createDefaultButton({
   container: '#kakao-share-btn',
   objectType: 'feed',
@@ -27,7 +26,6 @@ Kakao.Share.createDefaultButton({
     }
   ],
 });
-*/
 
 // 링크 복사 버튼 이벤트
 document.getElementById('link-copy-btn').addEventListener('click', function() {
