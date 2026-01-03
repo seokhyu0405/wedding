@@ -1,0 +1,266 @@
+@font-face {
+    font-family: 'SchoolSafeDictation';
+    src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/2408-5@1.0/HakgyoansimBadasseugiTTF-L.woff2') format('woff2');
+    font-weight: normal;
+    font-display: swap;
+}
+
+
+body {
+  font-family: 'SchoolSafeDictation', serif;
+  background: black;
+  color: #111111;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+}
+
+/* Toast (bottom popup) */
+.toast-container {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  pointer-events: none;
+  z-index: 10000;
+}
+
+.toast-message {
+  background: rgba(34, 34, 34, 0.92);
+  color: #fff;
+  padding: 0.7rem 1rem;
+  margin: 0.5rem;
+  border-radius: 0.75rem;
+  font-size: clamp(0.9rem, 3vw, 1rem);
+  box-shadow: 0 6px 16px rgba(0,0,0,0.2);
+  transform: translateY(120%);
+  opacity: 0;
+  pointer-events: auto;
+  transition: transform 0.4s ease, opacity 0.4s ease;
+}
+
+.toast-message.show {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.music-toast-container {
+  position: fixed;
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  z-index: 1100;
+  pointer-events: none;
+}
+.music-toast-message {
+  min-width: 260px;
+  max-width: min(90vw, 560px);
+  padding: 12px 16px;
+  background: rgba(33,33,33,0.95);
+  color: #fff;
+  border-radius: 10px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+  opacity: 0;
+  transform: translateY(-8px);
+  transition: opacity .25s ease, transform .25s ease;
+  pointer-events: auto;
+  line-height: 1.35;
+}
+.music-toast-message.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.container {
+  width: 100%;
+  max-width: 600px;
+  margin: 0 auto;
+  background-color: #f9fafc;
+  box-sizing: border-box;
+  overflow-x: hidden;
+  position: relative;
+}
+
+#music-toggle {
+  position: fixed;
+  top: clamp(0.8em, 1.2vw, 1rem);
+  right: calc(50vw - min(300px, 50vw) + clamp(0.8rem, 1.2vw, 1rem));
+  padding: clamp(0.3rem, 0.3vw, 0.3rem);
+  color: #fff;
+  border: none;
+  border-radius: 2rem;
+  background-color: rgb(253, 253, 254);
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: clamp(0.7rem, 0.9vw, 0.9rem);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0.2rem 0.2rem rgba(0, 0, 0, 0.4);
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+#music-toggle:hover {
+  background-color: rgb(253, 253, 254);
+  transform: scale(1.1);
+}
+
+#music-toggle.on {
+  background-color: rgb(253, 253, 254);
+}
+
+#music-toggle img {
+  display: block;
+  width: clamp(1.1rem, 2vw, 1.5rem);
+  height: clamp(1.1rem, 2vw, 1.5rem);
+}
+
+.text-container {
+}
+
+.title {
+  text-align: center;
+  font-size: clamp(2rem, 4vw, 2.4rem);
+  font-weight: 500;
+  margin-bottom: 0.5em;
+  letter-spacing: 0.03em;
+}
+
+.date, .venue {
+  text-align: center;
+  font-size: clamp(1rem, 2.5vw, 1.2rem);
+  margin-bottom: 0.4em;
+  color: #111111;
+}
+
+.venue {
+  margin-bottom: clamp(1rem, 3vw, 1.5rem);
+}
+
+hr {
+  border: none;
+  border-top: 1.5px solid #e0e0e0;
+  margin-left: 10%;
+  margin-right: 10%;
+  width: 80%;
+}
+
+.message {
+  text-align: center;
+  font-size: clamp(1rem, 2.5vw, 1.2rem);
+  line-height: 1.8;
+  padding-top: 1.5rem;
+  padding-bottom: 1.5rem;
+  color: #111111;
+}
+
+.parents {
+  text-align: center;
+  font-size: clamp(1rem, 2.5vw, 1.2rem);
+  color: #111111;
+  padding-bottom: 1.5rem;
+}
+
+.parents span {
+  display: block;
+  margin-bottom: 0.3em;
+}
+
+.top-image-container {
+  text-align: center;
+  margin: clamp(0rem, 0vw, 0rem);
+}
+
+.top-image-container img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 0.0rem;
+}
+
+.mid-image-container {
+}
+
+.mid-image-container img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.fade-in-on-scroll {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 1.2s ease, transform 1.2s cubic-bezier(0.5,0,0,1);
+}
+
+.fade-in-on-scroll.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* 연락처/계좌 관련 요소들의 fade-in 속도 조정 */
+.contact-btn.fade-in-on-scroll,
+.phone-contact-line.fade-in-on-scroll {
+  transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.5,0,0,1);
+}
+
+/* 연락처 제목과 부제목은 좀 더 빠르게 */
+.contact-title.fade-in-on-scroll,
+.contact-subtitle.fade-in-on-scroll {
+  transition: opacity 1.0s ease, transform 1.0s cubic-bezier(0.5,0,0,1);
+}
+
+/* 컨테이너(필수 아님) */
+.svg-draw {
+  display: block;
+  margin-left: 25%;
+}
+
+/* 실제 선을 그릴 도형에 이 클래스를 붙입니다 */
+.stroke {
+  stroke: #333;
+  fill: none;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1000;
+  stroke-dashoffset: 1000;
+  filter: drop-shadow(0 0 2px rgba(0,0,0,0.2));
+}
+
+/* 화면에 보일 때 부여되는 클래스 */
+.stroke.animate {
+  animation: draw 8s ease forwards;
+}
+
+@keyframes draw {
+  to {
+      stroke-dashoffset: 0;
+  }
+}
+
+@media (max-width: 600px) {
+  .container {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .title {
+    font-size: clamp(1.5rem, 5vw, 1.75rem);
+  }
+
+  .date, .venue, .parents {
+    font-size: clamp(0.9rem, 4vw, 1rem);
+  }
+
+  .message {
+    font-size: clamp(0.9rem, 4vw, 1rem);
+  }
+}

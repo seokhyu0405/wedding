@@ -1,0 +1,214 @@
+.contact-body {
+  font-family: 'SchoolSafeDictation', sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(1rem, 4vw, 2rem);
+  margin-left: auto;
+  margin-right: auto;
+  box-sizing: border-box;
+  background-color: rgba(210,210,210,0.3);
+}
+
+.contact-title {
+  font-weight: bold;
+  font-size: clamp(1.5rem, 3.5vw, 1.8rem);
+  color: #333;
+  margin-bottom: 1rem;
+  text-align: center;
+}
+
+.contact-subtitle {
+  color: #777;
+  font-size: clamp(1rem, 2.5vw, 1.2rem);
+  margin-bottom: 1.5em;
+  text-align: center;
+}
+
+.contact-btn {
+  width: 100%;
+  max-width: 20rem;
+  padding: 0.6rem 1rem;
+  border-radius: 2rem;
+  border: none;
+  margin: 0.5em;
+  font-size: clamp(1rem, 2.5vw, 1.3rem);
+  font-family: 'SchoolSafeDictation', sans-serif;
+  background: linear-gradient(135deg, #c4c4c4ec, #c4c4c480);
+  box-shadow: 0 0.4em 1em rgba(0, 0, 0, 0.1);
+  cursor: pointer;
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+  color: black;
+}
+
+.contact-btn:hover {
+  transform: none !important;
+}
+
+.contact-modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.7);
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+  animation: fadeIn 0.3s;
+}
+
+.contact-modal-content {
+  background-color: #fff;
+  padding: clamp(1rem, 4vw, 2rem);
+  border-radius: 1em;
+  width: 80%;
+  max-width: 480px;
+  text-align: center;
+  animation: slideUp 0.4s;
+}
+
+.contact-account-h3 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 0.5em;
+  margin-bottom: 2em;
+  font-size: clamp(1.3rem, 3vw, 1.5rem);
+  font-weight: bold;
+  color: #000000;
+}
+
+.contact-account-h3-info {
+  text-align: center;
+}
+
+.contact-account-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0.5rem 0;
+  font-size: clamp(0.8rem, 3vw, 1rem);
+  flex-wrap: wrap;
+  margin-bottom: 1.7rem;
+}
+
+.contact-account-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  flex-grow: 1;
+  min-width: 0;
+}
+
+.contact-account-top {
+  display: flex;
+  gap: 2rem;
+  font-weight: bold;
+  color: #000;
+  flex-wrap: wrap;
+}
+
+.contact-account-bottom {
+  display: flex;
+  gap: 2rem;
+  font-weight: normal;
+  color: #777;
+  flex-wrap: wrap;
+}
+
+.contact-label {
+  min-width: 3.5rem;
+  text-align: left;
+}
+
+.contact-value {
+}
+
+.contact-copy-btn {
+  padding: 0.3em 0.7em;
+  background-color: #c4c4c4fa;
+  border: none;
+  border-radius: 0.5em;
+  cursor: pointer;
+  transition: 0.2s;
+  font-size: clamp(0.8rem, 3vw, 0.9rem);
+  margin-left: auto;
+  color: black;
+  font-family: 'SchoolSafeDictation', sans-serif;
+}
+
+.contact-copy-btn:hover {
+  background-color: #c4c4c49c;
+}
+
+.contact-close-btn {
+  margin-top: 1rem;
+  padding: 0.5rem clamp(7rem, 14vw, 10rem);
+  background-color: #c4c4c4ec;
+  border: none;
+  border-radius: 0.5rem;
+  font-size: clamp(0.8rem, 3vw, 1rem);
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.2s;
+  color: black;
+}
+
+.contact-close-btn:hover {
+  background-color: #c4c4c480;
+}
+
+.phone-contact-line {
+  margin-left: 0.5em;
+  margin-right: 0.5em;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  width: 90%;
+  gap: 1rem;
+}
+
+.phone-module-contact-line {
+  margin-left: 0.5em;
+  margin-right: 0.5em;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.phone-contact-info {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex: 1;
+  flex-wrap: wrap;
+}
+
+.phone-title,
+.phone-name {
+  font-weight: bold;
+  font-size: clamp(1rem, 2.5vw, 1.2rem);
+}
+
+.phone-contact-buttons {
+  display: flex;
+  align-items: center;
+  gap: 0.1rem;
+}
+
+.phone-contact-buttons button {
+  width: 45px;
+  height: 45px;
+  color: black;
+  background: none;
+  border: none;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+svg {
+  width: 1.3em;
+  height: 1.3em;
+}

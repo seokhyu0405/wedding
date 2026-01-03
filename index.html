@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>원석 & 상휴 결혼합니다</title>
+
+  <meta name="author" content="양원석">
+  <meta name="description" content="양재 At포레 | 26년 4월 5일 오후 12시 30분">
+
+  <!-- 모바일 최적화 -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+
+  <!-- Open Graph (SNS 공유 최적화) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="원석 & 상휴 결혼합니다" />
+  <meta property="og:description" content="양재 At포레 | 26년 4월 5일 오후 12시 30분" />
+  <meta property="og:image" content="https://seokhyu0405.github.io/img/og_img.webp" />
+  <meta property="og:url" content="https://seokhyu0405.github.io" />
+
+  <!-- 전화번호 자동링크 방지 -->
+  <meta name="format-detection" content="telephone=no" />
+
+  <!-- Bootstrap core CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+
+  <!-- Swiper CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.css" />
+  <script src="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.js"></script>
+
+  <!-- Custom styles -->
+  <link href="css/main.css" rel="stylesheet">
+  <link href="css/map.css" rel="stylesheet">
+  <link href="css/gallery.css" rel="stylesheet">
+  <link href="css/contact.css" rel="stylesheet">
+  <link href="css/calendar.css" rel="stylesheet">
+  <link href="css/footer.css" rel="stylesheet">
+
+  <script src="https://code.jquery.com/jquery-3.7.1.slim.min.js" integrity="sha256-kmHvs0B+OpCW5GVHUNjv9rOmY0IvSIRcf7zGUDTDQM8=" crossorigin="anonymous"></script>
+</head>
+<body>
+  <audio id="bg-music" loop>
+    <source src="music/music.mp3" type="audio/mpeg">
+  </audio>
+
+  <div class="container" style="padding-left: 0; padding-right: 0;">
+    <div class="sticky-top-right">
+      <button id="music-toggle"></button>
+    </div>
+
+    <!-- 상단 메인 이미지 -->
+    <div class="top-image-container">
+      <img src="img/main.webp" alt="메인 웨딩 사진">
+    </div>
+
+    <!-- Introduction -->
+    <div class="text-container">
+      <div class="title" style="margin-top: 3em;">양원석 . 윤상휴</div>
+      <div class="date">2026년 4월 5일 일요일 오후 12:30</div>
+      <div class="venue">양재 At포레</div>
+      <div class="message fade-in-on-scroll">
+        서로 다른 길을 걸어온 저희 두 사람이<br>
+        이제 같은 길을 함께 걸어가려 합니다.<br>
+        <br>
+        귀한 걸음 하시어<br>
+        두 사람의 시작을 지켜봐 주시면<br>
+        더 없는 기쁨으로 간직하겠습니다.
+      </div>
+      <div class="parents fade-in-on-scroll" style="margin-bottom: 1.5em;">
+        <span>양재준 . 김선용의 아들 원석</span>
+        <span>윤응률 . 신영아의 딸 상휴</span>
+      </div>
+    </div>
+
+    <!-- 중간 이미지 -->
+    <div class="mid-image-container fade-in-on-scroll">
+      <img src="img/couple.webp" alt="커플 사진">
+    </div>
+
+    <!-- Calendar -->
+    <div class="calendar-container" style="padding-bottom: 5em; padding-top: 5em;">
+      <p class="calendar-date-text fade-in-on-scroll">WEDDING DATE</p>
+      <br>
+      <p class="calendar-text fade-in-on-scroll">2026년 4월 5일 일요일 | 오후 12시 30분</p>
+
+      <div class="calendar-divider-top"></div>
+      <hr>
+      <table class="calendar-table" id="calendar">
+        <thead>
+          <tr>
+            <th>S</th>
+            <th>M</th>
+            <th>T</th>
+            <th>W</th>
+            <th>T</th>
+            <th>F</th>
+            <th>S</th>
+          </tr>
+        </thead>
+        <tbody id="calendar-body">
+          <!-- 달력 날짜가 JS로 생성됩니다 -->
+        </tbody>
+      </table>
+      <hr>
+      <div class="calendar-divider-bottom"></div>
+      <div class="d-day-message fade-in-on-scroll" id="dDayMessage"></div>
+    </div>
+
+    <!-- Gallery -->
+    <div class="gallery" style="background-color: rgba(210,210,210,0.3); padding-top: 4em; padding-bottom: 5em;">
+      <p class="calendar-date-text fade-in-on-scroll">GALLERY</p>
+      <br>
+      <!-- 슬라이더 컨테이너 -->
+      <div class="swiper main-swiper fade-in-on-scroll">
+        <div class="swiper-wrapper" id="swiperWrapper"></div>
+        <div class="swiper-pagination"></div>
+      </div>
+
+      <!-- 모달 -->
+      <div id="imageModal" class="modal">
+        <div class="modal-close" onclick="closeModal()">&times;</div>
+        <div class="swiper modal-swiper">
+          <div class="swiper-wrapper" id="modalSwiperWrapper"></div>
+          <div class="swiper-button-prev"></div>
+          <div class="swiper-button-next"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Map -->
+    <div class="map-container" style="margin-top: 4em;">
+      <p class="calendar-date-text fade-in-on-scroll">LOCATION</p>
+      <br>
+      <p class="calendar-text fade-in-on-scroll">양재 At포레</p>
+      <br>
+      <!-- <script type="text/javascript" src="https://oapi.map.naver.com/openapi/v3/maps.js?ncpKeyId=lcqu5vpbbs"></script> -->
+
+      <div class="map-container-inner fade-in-on-scroll">
+        <!-- 지도 API 키가 없으므로 정적 이미지나 링크로 대체하는 것이 안전합니다 -->
+        <div class="map-module" id="map" style="background-color: #eee; display: flex; align-items: center; justify-content: center; color: #888;">
+          <div style="text-align: center;">
+            <p style="margin-bottom: 10px;">약도</p>
+            <p style="font-size: 0.8em;">(지도 API 키 설정 필요)</p>
+          </div>
+        </div>
+        <!--
+        <script>
+          // 양재 At포레 (AT센터) 좌표: 37.4673, 127.0395
+          var map = new naver.maps.Map('map', {
+            center: new naver.maps.LatLng(37.4673, 127.0395),
+            zoom: 16
+          });
+
+          var marker = new naver.maps.Marker({
+            position: new naver.maps.LatLng(37.4673, 127.0395),
+            map: map
+          });
+        </script>
+        -->
+        <!-- 지도 앱 링크 -->
+        <div class="link-container">
+          <a class="map-link" href="https://map.naver.com/p/search/%EC%96%91%EC%9E%AC%20at%ED%8F%AC%EB%A0%88" target="_blank">
+            <img src="icon/naver.png" alt="네이버 지도 아이콘">
+            네이버지도
+          </a>
+          <a class="map-link" href="https://map.kakao.com/link/search/양재 At포레" target="_blank">
+            <img src="icon/kakao.png" alt="카카오 네비 아이콘">
+            카카오맵
+          </a>
+          <a class="map-link" href="https://apis.openapi.sk.com/tmap/app/routes?appKey=M6qRMkRS6W3NRS0uyTyZS4himwLK73v5788hS7Wg&name=양재At포레&lon=127.0395&lat=37.4673" target="_blank">
+            <img src="icon/tmap.png" alt="티맵 아이콘">
+            티맵
+          </a>
+        </div>
+      </div>
+
+      <!-- 길안내 -->
+      <div class="directions fade-in-on-scroll">
+        <div class="section fade-in-on-scroll">
+          <h3><img src="icon/train.png" alt="지하철"> 지하철</h3>
+          <p>3호선 양재역 하차</p>
+          <p>신분당선 양재역 하차</p>
+        </div>
+
+        <div class="section fade-in-on-scroll">
+          <h3><img src="icon/bus.png" alt="버스"> 버스</h3>
+          <p>양재역 정류장 하차</p>
+        </div>
+
+        <div class="section fade-in-on-scroll">
+          <h3><img src="icon/parking.png" alt="주차"> 주차</h3>
+          <p>건물 내 주차장 이용 가능</p>
+        </div>
+      </div>
+      <br/>
+    </div>
+
+    <!-- Contact -->
+    <div class="contact-body" style="padding-top: 5em;">
+      <p class="calendar-date-text fade-in-on-scroll">CONTACT</p>
+      <br>
+      <br>
+
+      <!-- 신랑 연락처 -->
+      <div class="phone-contact-line fade-in-on-scroll">
+        <div class="phone-contact-info">
+          <div class="phone-title">신랑</div>
+          <div class="phone-name">양원석</div>
+        </div>
+        <div class="phone-contact-buttons">
+          <button onclick="location.href='tel:010-8834-9334'">
+            <svg class="bi bi-telephone-fill" fill="currentColor" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+              <path fill-rule="evenodd" d="M2.267.98a1.636 1.636 0 0 1 2.448.152l1.681 2.162c.309.396.418.913.296 1.4l-.513 2.053a.636.636 0 0 0 .167.604L8.65 9.654a.636.636 0 0 0 .604.167l2.052-.513a1.636 1.636 0 0 1 1.401.296l2.162 1.681c.777.604.849 1.753.153 2.448l-.97.97c-.693.693-1.73.998-2.697.658a17.47 17.47 0 0 1-6.571-4.144A17.47 17.47 0 0 1 .639 4.646c-.34-.967-.035-2.004.658-2.698l.97-.969z"/>
+            </svg>
+          </button>
+          <button onclick="location.href='sms:010-8834-9334'">
+            <svg class="bi bi-chat-dots-fill" fill="currentColor" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+              <path fill-rule="evenodd" d="M16 8c0 3.866-3.582 7-8 7a9.06 9.06 0 0 1-2.347-.306c-.584.296-1.925.864-4.181 1.234-.2.032-.352-.176-.273-.362.354-.836.674-1.95.77-2.966C.744 11.37 0 9.76 0 8c0-3.866 3.582-7 8-7s8 3.134 8 7zM5 8a1 1 0 1 1-2 0 1 1 0 0 1 2 0zm4 0a1 1 0 1 1-2 0 1 1 0 0 1 2 0zm3 1a1 1 0 1 0 0-2 1 1 0 0 0 0 2z"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- 신부 연락처 -->
+      <div class="phone-contact-line fade-in-on-scroll">
+        <div class="phone-contact-info">
+          <div class="phone-title">신부</div>
+          <div class="phone-name">윤상휴</div>
+        </div>
+        <div class="phone-contact-buttons">
+          <button onclick="location.href='tel:010-4300-9520'">
+            <svg class="bi bi-telephone-fill" fill="currentColor" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+              <path fill-rule="evenodd" d="M2.267.98a1.636 1.636 0 0 1 2.448.152l1.681 2.162c.309.396.418.913.296 1.4l-.513 2.053a.636.636 0 0 0 .167.604L8.65 9.654a.636.636 0 0 0 .604.167l2.052-.513a1.636 1.636 0 0 1 1.401.296l2.162 1.681c.777.604.849 1.753.153 2.448l-.97.97c-.693.693-1.73.998-2.697.658a17.47 17.47 0 0 1-6.571-4.144A17.47 17.47 0 0 1 .639 4.646c-.34-.967-.035-2.004.658-2.698l.97-.969z"/>
+            </svg>
+          </button>
+          <button onclick="location.href='sms:010-4300-9520'">
+            <svg class="bi bi-chat-dots-fill" fill="currentColor" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+              <path fill-rule="evenodd" d="M16 8c0 3.866-3.582 7-8 7a9.06 9.06 0 0 1-2.347-.306c-.584.296-1.925.864-4.181 1.234-.2.032-.352-.176-.273-.362.354-.836.674-1.95.77-2.966C.744 11.37 0 9.76 0 8c0-3.866 3.582-7 8-7s8 3.134 8 7zM5 8a1 1 0 1 1-2 0 1 1 0 0 1 2 0zm4 0a1 1 0 1 1-2 0 1 1 0 0 1 2 0zm3 1a1 1 0 1 0 0-2 1 1 0 0 0 0 2z"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- 혼주 연락처 모달 -->
+      <button class="contact-btn fade-in-on-scroll" id="contactBtn">혼주 연락처 보기</button>
+      <div class="contact-modal" id="contactModal">
+        <div class="contact-modal-content">
+          <!-- 신랑측 -->
+          <div class="phone-module-contact-line">
+            <div class="phone-contact-info">
+              <div class="phone-title">신랑父</div>
+              <div class="phone-name">양재준</div>
+            </div>
+            <div class="phone-contact-buttons">
+              <button onclick="location.href='tel:010-4190-9334'">
+                <svg class="bi bi-telephone-fill" fill="currentColor" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+                  <path fill-rule="evenodd" d="M2.267.98a1.636 1.636 0 0 1 2.448.152l1.681 2.162c.309.396.418.913.296 1.4l-.513 2.053a.636.636 0 0 0 .167.604L8.65 9.654a.636.636 0 0 0 .604.167l2.052-.513a1.636 1.636 0 0 1 1.401.296l2.162 1.681c.777.604.849 1.753.153 2.448l-.97.97c-.693.693-1.73.998-2.697.658a17.47 17.47 0 0 1-6.571-4.144A17.47 17.47 0 0 1 .639 4.646c-.34-.967-.035-2.004.658-2.698l.97-.969z"/>
+                </svg>
+              </button>
+              <button onclick="location.href='sms:010-4190-9334'">
+                <svg class="bi bi-chat-dots-fill" fill="currentColor" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+                  <path fill-rule="evenodd" d="M16 8c0 3.866-3.582 7-8 7a9.06 9.06 0 0 1-2.347-.306c-.584.296-1.925.864-4.181 1.234-.2.032-.352-.176-.273-.362.354-.836.674-1.95.77-2.966C.744 11.37 0 9.76 0 8c0-3.866 3.582-7 8-7s8 3.134 8 7zM5 8a1 1 0 1 1-2 0 1 1 0 0 1 2 0zm4 0a1 1 0 1 1-2 0 1 1 0 0 1 2 0zm3 1a1 1 0 1 0 0-2 1 1 0 0 0 0 2z"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+          <div class="phone-module-contact-line">
+            <div class="phone-contact-info">
+              <div class="phone-title">신랑母</div>
+              <div class="phone-name">김선용</div>
+            </div>
+            <div class="phone-contact-buttons">
+              <button onclick="location.href='tel:010-4177-9334'">
+                <svg class="bi bi-telephone-fill" fill="currentColor" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+                  <path fill-rule="evenodd" d="M2.267.98a1.636 1.636 0 0 1 2.448.152l1.681 2.162c.309.396.418.913.296 1.4l-.513 2.053a.636.636 0 0 0 .167.604L8.65 9.654a.636.636 0 0 0 .604.167l2.052-.513a1.636 1.636 0 0 1 1.401.296l2.162 1.681c.777.604.849 1.753.153 2.448l-.97.97c-.693.693-1.73.998-2.697.658a17.47 17.47 0 0 1-6.571-4.144A17.47 17.47 0 0 1 .639 4.646c-.34-.967-.035-2.004.658-2.698l.97-.969z"/>
+                </svg>
+              </button>
+              <button onclick="location.href='sms:010-4177-9334'">
+                <svg class="bi bi-chat-dots-fill" fill="currentColor" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+                  <path fill-rule="evenodd" d="M16 8c0 3.866-3.582 7-8 7a9.06 9.06 0 0 1-2.347-.306c-.584.296-1.925.864-4.181 1.234-.2.032-.352-.176-.273-.362.354-.836.674-1.95.77-2.966C.744 11.37 0 9.76 0 8c0-3.866 3.582-7 8-7s8 3.134 8 7zM5 8a1 1 0 1 1-2 0 1 1 0 0 1 2 0zm4 0a1 1 0 1 1-2 0 1 1 0 0 1 2 0zm3 1a1 1 0 1 0 0-2 1 1 0 0 0 0 2z"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+          <!-- 신부측 -->
+          <div class="phone-module-contact-line">
+            <div class="phone-contact-info">
+              <div class="phone-title">신부父</div>
+              <div class="phone-name">윤응률</div>
+            </div>
+            <div class="phone-contact-buttons">
+              <button onclick="location.href='tel:010-8167-2929'">
+                <svg class="bi bi-telephone-fill" fill="currentColor" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+                  <path fill-rule="evenodd" d="M2.267.98a1.636 1.636 0 0 1 2.448.152l1.681 2.162c.309.396.418.913.296 1.4l-.513 2.053a.636.636 0 0 0 .167.604L8.65 9.654a.636.636 0 0 0 .604.167l2.052-.513a1.636 1.636 0 0 1 1.401.296l2.162 1.681c.777.604.849 1.753.153 2.448l-.97.97c-.693.693-1.73.998-2.697.658a17.47 17.47 0 0 1-6.571-4.144A17.47 17.47 0 0 1 .639 4.646c-.34-.967-.035-2.004.658-2.698l.97-.969z"/>
+                </svg>
+              </button>
+              <button onclick="location.href='sms:010-8167-2929'">
+                <svg class="bi bi-chat-dots-fill" fill="currentColor" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+                  <path fill-rule="evenodd" d="M16 8c0 3.866-3.582 7-8 7a9.06 9.06 0 0 1-2.347-.306c-.584.296-1.925.864-4.181 1.234-.2.032-.352-.176-.273-.362.354-.836.674-1.95.77-2.966C.744 11.37 0 9.76 0 8c0-3.866 3.582-7 8-7s8 3.134 8 7zM5 8a1 1 0 1 1-2 0 1 1 0 0 1 2 0zm4 0a1 1 0 1 1-2 0 1 1 0 0 1 2 0zm3 1a1 1 0 1 0 0-2 1 1 0 0 0 0 2z"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+          <div class="phone-module-contact-line">
+            <div class="phone-contact-info">
+              <div class="phone-title">신부母</div>
+              <div class="phone-name">신영아</div>
+            </div>
+            <div class="phone-contact-buttons">
+              <button onclick="location.href='tel:010-2213-9520'">
+                <svg class="bi bi-telephone-fill" fill="currentColor" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+                  <path fill-rule="evenodd" d="M2.267.98a1.636 1.636 0 0 1 2.448.152l1.681 2.162c.309.396.418.913.296 1.4l-.513 2.053a.636.636 0 0 0 .167.604L8.65 9.654a.636.636 0 0 0 .604.167l2.052-.513a1.636 1.636 0 0 1 1.401.296l2.162 1.681c.777.604.849 1.753.153 2.448l-.97.97c-.693.693-1.73.998-2.697.658a17.47 17.47 0 0 1-6.571-4.144A17.47 17.47 0 0 1 .639 4.646c-.34-.967-.035-2.004.658-2.698l.97-.969z"/>
+                </svg>
+              </button>
+              <button onclick="location.href='sms:010-2213-9520'">
+                <svg class="bi bi-chat-dots-fill" fill="currentColor" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+                  <path fill-rule="evenodd" d="M16 8c0 3.866-3.582 7-8 7a9.06 9.06 0 0 1-2.347-.306c-.584.296-1.925.864-4.181 1.234-.2.032-.352-.176-.273-.362.354-.836.674-1.95.77-2.966C.744 11.37 0 9.76 0 8c0-3.866 3.582-7 8-7s8 3.134 8 7zM5 8a1 1 0 1 1-2 0 1 1 0 0 1 2 0zm4 0a1 1 0 1 1-2 0 1 1 0 0 1 2 0zm3 1a1 1 0 1 0 0-2 1 1 0 0 0 0 2z"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <button class="contact-close-btn" onclick="closeContactModal('contactModal')">닫기</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Account (계좌번호 - 나중에 추가) -->
+    <div class="contact-body" style="padding-top: 2em;">
+      <div class="contact-title fade-in-on-scroll">마음 전하실 곳</div>
+      <div class="contact-subtitle fade-in-on-scroll">"신랑 & 신부에게 축하의 마음을 전해주세요."</div>
+
+      <button class="contact-btn fade-in-on-scroll" id="groomBtn">신랑측 계좌번호</button>
+      <button class="contact-btn fade-in-on-scroll" id="brideBtn">신부측 계좌번호</button>
+
+      <!-- 신랑측 모달 -->
+      <div class="contact-modal" id="groomModal">
+        <div class="contact-modal-content">
+          <div class="contact-account-h3">
+            <div class="contact-account-h3-info">신랑측 계좌번호</div>
+          </div>
+
+          <div class="contact-account-row">
+            <div class="contact-account-text">
+              <div class="contact-account-top">
+                <span class="contact-label">신랑</span>
+                <span class="contact-value">양원석</span>
+                <button class="contact-copy-btn" onclick="copyToClipboard('계좌번호를 입력해주세요')">복사하기</button>
+              </div>
+              <div class="contact-account-bottom">
+                <span class="contact-label">은행명</span>
+                <span class="contact-value">계좌번호를 입력해주세요</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-account-row">
+            <div class="contact-account-text">
+              <div class="contact-account-top">
+                <span class="contact-label">아버지</span>
+                <span class="contact-value">양재준</span>
+                <button class="contact-copy-btn" onclick="copyToClipboard('계좌번호를 입력해주세요')">복사하기</button>
+              </div>
+              <div class="contact-account-bottom">
+                <span class="contact-label">은행명</span>
+                <span class="contact-value">계좌번호를 입력해주세요</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-account-row">
+            <div class="contact-account-text">
+              <div class="contact-account-top">
+                <span class="contact-label">어머니</span>
+                <span class="contact-value">김선용</span>
+                <button class="contact-copy-btn" onclick="copyToClipboard('계좌번호를 입력해주세요')">복사하기</button>
+              </div>
+              <div class="contact-account-bottom">
+                <span class="contact-label">은행명</span>
+                <span class="contact-value">계좌번호를 입력해주세요</span>
+              </div>
+            </div>
+          </div>
+
+          <button class="contact-close-btn" onclick="closeContactModal('groomModal')">닫기</button>
+        </div>
+      </div>
+
+      <!-- 신부측 모달 -->
+      <div class="contact-modal" id="brideModal">
+        <div class="contact-modal-content">
+          <div class="contact-account-h3">
+            <div class="contact-account-h3-info">신부측 계좌번호</div>
+          </div>
+
+          <div class="contact-account-row">
+            <div class="contact-account-text">
+              <div class="contact-account-top">
+                <span class="contact-label">신부</span>
+                <span class="contact-value">윤상휴</span>
+                <button class="contact-copy-btn" onclick="copyToClipboard('계좌번호를 입력해주세요')">복사하기</button>
+              </div>
+              <div class="contact-account-bottom">
+                <span class="contact-label">은행명</span>
+                <span class="contact-value">계좌번호를 입력해주세요</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-account-row">
+            <div class="contact-account-text">
+              <div class="contact-account-top">
+                <span class="contact-label">아버지</span>
+                <span class="contact-value">윤응률</span>
+                <button class="contact-copy-btn" onclick="copyToClipboard('계좌번호를 입력해주세요')">복사하기</button>
+              </div>
+              <div class="contact-account-bottom">
+                <span class="contact-label">은행명</span>
+                <span class="contact-value">계좌번호를 입력해주세요</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-account-row">
+            <div class="contact-account-text">
+              <div class="contact-account-top">
+                <span class="contact-label">어머니</span>
+                <span class="contact-value">신영아</span>
+                <button class="contact-copy-btn" onclick="copyToClipboard('계좌번호를 입력해주세요')">복사하기</button>
+              </div>
+              <div class="contact-account-bottom">
+                <span class="contact-label">은행명</span>
+                <span class="contact-value">계좌번호를 입력해주세요</span>
+              </div>
+            </div>
+          </div>
+
+          <button class="contact-close-btn" onclick="closeContactModal('brideModal')">닫기</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 하단 이미지 -->
+    <div class="mid-image-container fade-in-on-scroll">
+      <img src="img/bottom.webp" alt="하단 이미지">
+    </div>
+
+    <footer class="footer">
+      <div class="footer-share">
+        <button id="kakao-share-btn" class="share-button" style="display:none;">
+          <img style="margin-right: 0.5rem" src="https://developers.kakao.com/assets/img/about/logos/kakaotalksharing/kakaotalk_sharing_btn_medium.png" alt="카카오톡 공유하기 버튼">
+          <span>카카오톡 공유하기</span>
+        </button>
+      </div>
+      <div class="footer-share">
+        <button id="link-copy-btn" class="share-button">
+          <img style="margin-right: 0.5rem" src="icon/link.png" alt="링크 아이콘">
+          <span>링크주소 복사하기</span>
+        </button>
+      </div>
+      <div class="footer-inner">
+        <p>2026-04-05 Wonseok, Sanghyu</p>
+      </div>
+    </footer>
+  </div>
+
+  <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js" integrity="sha384-DfXdz2htPH0lsSSs5nCTpuj/zy4C+OGpamoFVy38MVBnE+IbbVYUew+OrCXaRkfj" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js" integrity="sha384-9/reFTGAW83EW2RDu2S0VKaIzap3H66lZH81PoYlFhbGU+6BZp6G7niu735Sk7lN" crossorigin="anonymous"></script>
+
+  <!-- kakao sdk (나중에 앱 키 추가 후 활성화) -->
+  <!-- <script src="https://t1.kakaocdn.net/kakao_js_sdk/2.7.5/kakao.min.js" integrity="sha384-dok87au0gKqJdxs7msEdBPNnKSRT+/mhTVzq+qOhcL464zXwvcrpjeWvyj1kCdq6" crossorigin="anonymous"></script> -->
+
+  <script src="js/music.js"></script>
+  <script src="js/calendar.js"></script>
+  <script src="js/gallery.js"></script>
+  <script src="js/contact.js"></script>
+  <script src="js/fadein.js"></script>
+  <script src="js/footer.js"></script>
+
+</body>
+</html>

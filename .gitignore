@@ -1,0 +1,14 @@
+# Windows system files
+nul
+Thumbs.db
+Desktop.ini
+
+# macOS system files
+.DS_Store
+
+# IDE/Editor
+.vscode/
+.idea/
+
+# Logs
+*.log
